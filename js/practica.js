@@ -420,7 +420,7 @@
     txt(s, bx + 90, by + 5, '4 cm', { 'font-size': 15, fill: '#2a3742' });
     txt(s, bx - 10, by + 5, _t('Escala real'), { 'font-size': 15, 'text-anchor': 'end', fill: '#2a3742' });
     placa(s, 140, _t('Balanza · d = 0,1 g'));
-    placa(s, 340, _t('Vaso de rebose · {l}', { l: liq().corto }));
+    placa(s, 340, _t('Vaso de rebose · {l}', { l: _t(liq().corto) }));
     placa(s, 558, _t('Dinamómetro · 0,05 N'));
     if (!ESTRECHO) placa(s, 820, st.nivel === 'guiada' ? _t('Cilindros · Ø 36 mm') : _t('Probeta · 1 mL'));
     // Taco de haya con los cilindros de práctica
@@ -571,7 +571,7 @@
     var tg = el('g', { transform: 'rotate(-4 ' + (SX - TW - 56) + ' ' + (ty + 14) + ')' }, g);
     el('path', { d: 'M' + (SX - TW - 2) + ' ' + (ty - 2) + ' h-66 v34 h66 l5 -17 z', fill: '#f6efd9', stroke: '#b9ae88', 'stroke-width': .8, filter: 'url(#fHoja)' }, tg);
     txt(tg, SX - TW - 35, ty + 12, _t('Muelle 4'), { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#14202b' });
-    txt(tg, SX - TW - 35, ty + 27, 'k = 25,0 N/m', { 'text-anchor': 'middle', 'font-size': 11, fill: '#14202b' });
+    txt(tg, SX - TW - 35, ty + 27, _t('k = 25,0 N/m'), { 'text-anchor': 'middle', 'font-size': 11, fill: '#14202b' });
     // foco del teclado
     if (dinFoco) el('rect', { x: SX - TW - 8, y: Math.max(-2, tt - 8), width: TUBO + 16, height: tb - Math.max(-2, tt - 8) + 20, rx: 10, fill: 'none', stroke: '#005a80', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, g);
     // cilindro colgado: fuera del líquido, normal; dentro, visto a través del líquido (un poco más ancho)
@@ -675,7 +675,7 @@
     el('line', { x1: -43, y1: -1.5, x2: 43, y2: -1.5, stroke: '#9fb5c4', 'stroke-width': 2 }, g);
     // rótulo esmerilado con el nombre del líquido
     el('rect', { x: -30, y: -70, width: 46, height: 22, rx: 2, fill: '#f7f9fa', opacity: .9, stroke: '#b9c6cf', 'stroke-width': .6 }, g);
-    txt(g, -7, -54, _t(liq().corto.length > 7 ? liq().corto.slice(0, 6) + '.' : liq().corto), { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#14305c' });
+    txt(g, -7, -54, (function (c) { return c.length > 7 ? c.slice(0, 6) + '.' : c; })(_t(liq().corto)), { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#14305c' });
     if (beaFoco || pistaActiva() === 'bea') el('rect', { x: -54, y: -152, width: 108, height: 160, rx: 10, fill: 'none', stroke: '#005a80', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, g);
   }
   function sobreBoca(b) { return b.x > VX - RI + 6 && b.x < VX + RI - 4 && b.y > RIM - 110 && b.y < RIM - 2; }
@@ -904,7 +904,7 @@
     else if (lab.colgado && !quieto() && Math.abs(lab.va) > 3) { t = _t('⚠ Oscila: espera o toca el cilindro'); cls = 'mal'; }
     else if (flota()) { t = _t('Flota: el dinamómetro marca 0'); cls = 'info'; }
     else if (goteando()) { t = _t('Gotea…'); cls = 'info'; }
-    else if (lab.colgado && sumergido() > 0 && nivel() >= LS - 0.08) t = _t('✓ Ya no gotea · ojo a la altura del índice').replace(' · ojo a la altura del índice', ojoBien() ? _t(' · ojo a la altura del índice') : '');
+    else if (lab.colgado && sumergido() > 0 && nivel() >= LS - 0.08) t = _t('✓ Ya no gotea') + (ojoBien() ? _t(' · ojo a la altura del índice') : '');
     else if (vasoLleno()) t = _t('✓ Vaso lleno hasta el pico') + (enPlato() && lab.tara > 0 && Math.abs(pantalla()) < .05 ? _t(' · balanza tarada') : '');
     else if (lab.colgado && ojoBien() && lab.lupaEn === 'din') t = _t('✓ Ojo a la altura del índice');
     if (chip.textContent !== t || chip.className !== 'estado ' + cls) { chip.textContent = t; chip.className = 'estado ' + cls; }
@@ -1206,16 +1206,16 @@
     if (cu.tecnico) h += '<p class="tecnico ' + (cu.tecnico.tipo === 'bien' ? '' : cu.tecnico.tipo) + '" role="status">' + cu.tecnico.s + '</p>';
     h += '<div class="scroll" id="cu-scroll">';
     if (!bach) {
-      h += '<table class="cu">' + fila('<b>P</b> <span>' + _t('peso en el aire') + '</span>', 'P', cu.P, '± 0,03 N');
+      h += '<table class="cu">' + fila('<b>P</b> <span>' + _t('peso en el aire') + '</span>', 'P', cu.P, _t('± 0,03 N'));
       if (cu.P.ok) {
         h += '<tr><td colspan="4" style="padding:0"><div class="pred">' + _t('Predices:') + ' ' + [['más', 0], ['menos', 1], ['igual', 2]].map(function (q) {
           return '<button data-pred="' + q[1] + '" class="' + (cu.pred === q[1] ? 'on' : '') + '"' + (cu.Pp.ok ? ' disabled' : '') + '>' + _t(q[0]) + '</button>';
         }).join('') + (cu.Pp.ok ? (cu.pred === 1 ? ' <span class="tic">✓</span>' : ' <span class="nota">' + _t('(marca menos)') + '</span>') : '') + '</div></td></tr>';
       }
-      h += fila('<b>P′</b> <span>' + _t('marca sumergido') + '</span>', 'Pp', cu.Pp, '± 0,03 N');
-      h += fila('<b>m</b> <span>' + _t('{l} que cae', { l: l.corto }) + '</span>', 'm', cu.m, '± 0,1 g');
+      h += fila('<b>P′</b> <span>' + _t('marca sumergido') + '</span>', 'Pp', cu.Pp, _t('± 0,03 N'));
+      h += fila('<b>m</b> <span>' + _t('{l} que cae', { l: _t(l.corto) }) + '</span>', 'm', cu.m, _t('± 0,1 g'));
       h += fila('<b>E</b> = P − P′', 'E', cu.E, 'N');
-      h += fila('<b>m · g</b> <span>' + _t('peso del {l}', { l: l.corto }) + '</span>', 'mg', cu.mg, 'N') + '</table>';
+      h += fila('<b>m · g</b> <span>' + _t('peso del {l}', { l: _t(l.corto) }) + '</span>', 'mg', cu.mg, 'N') + '</table>';
       if (cu.E.ok && cu.mg.ok) {
         var E = num(cu.E.v), mg = num(cu.mg.v), co = Math.abs(E - mg) <= 0.042;
         h += '<div class="res' + (co ? '' : ' mal') + '">' + (co ? _t('<b>E = {e} N</b> y <b>m · g = {m} N</b>: coinciden dentro de la incertidumbre. El empuje es el peso del líquido desalojado.', { e: coma(E, 2), m: coma(mg, 3) }) : _t('E = {e} N y m · g = {m} N no coinciden. {c}', { e: coma(E, 2), m: coma(mg, 3), c: causaDesacuerdo() })) + '</div>';
