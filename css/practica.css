@@ -124,7 +124,7 @@ table.cu{border-collapse:collapse;width:100%}
 .mandos:not(:focus-within){opacity:0;pointer-events:none}
 
 /* Pantallas medianas: el banco manda */
-@media (max-width:1420px){ header{gap:9px} .sel select{padding:0 4px 0 9px} h1{font-size:20px} }
+@media (max-width:1420px){ header{gap:9px} .sel select{padding:0 4px 0 9px} h1{font-size:20px} .etiq{display:none} }
 @media (max-width:1250px){ .col{width:340px} header{gap:10px} h1{font-size:19px} .etiq{display:none} }
 
 /* Móvil y tableta vertical: pestañas Banco / Guion / Cuaderno */
